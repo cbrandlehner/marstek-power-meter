@@ -59,11 +59,13 @@ Setup sends an inspection poll to UDP port 12345: phase 0, 0 W, and `participate
 
 Total power, the three phases, and Wi-Fi RSSI appear after setup. Tariff energy counters appear when the reply includes them. The CT003 and the newer CT002 (`TPM2-0`) send them. An original CT002 (`HME-4`) does not. An entry created before 1.1.0 keeps the values it already stored. Delete that entry and add the integration again to detect them.
 
+The Connectivity entity is on when the last poll received a reply, and off when that poll failed after three attempts. It stays available while the power sensors become unavailable, so an automation can notify when it turns off. Setup still finishes when the meter is offline, and Connectivity then starts as off.
+
 When the meter does not answer, use [Troubleshooting](#troubleshooting).
 
 ## Troubleshooting
 
-After setup, each poll sends one UDP datagram to port 12345 and waits up to 3 seconds for the reply, with two further attempts. The datagram is the same inspection poll as setup. It stays out of the battery aggregation. The command-line probes below try the three CT types the same way setup does.
+After setup, each poll sends one UDP datagram to port 12345 and waits up to 3 seconds for the reply, with two further attempts. The datagram is the same inspection poll as setup. It stays out of the battery aggregation. When those attempts get no reply, Connectivity turns off and the power sensors become unavailable. The command-line probes below try the three CT types the same way setup does.
 
 ### Reachability and Docker
 

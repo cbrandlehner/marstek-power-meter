@@ -35,6 +35,9 @@
       "normal_price_ele_in": { "name": "Hochtarif Bezug" },
       "low_price_ele_out": { "name": "Schwachlast Einspeisung" },
       "normal_price_ele_out": { "name": "Hochtarif Einspeisung" }
+    },
+    "binary_sensor": {
+      "connectivity": { "name": "Verbindung" }
     }
   }
 }

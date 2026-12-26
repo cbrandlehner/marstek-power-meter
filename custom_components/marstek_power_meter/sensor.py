@@ -25,6 +25,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import ENERGY_LABELS
 from .const import DOMAIN
+from .entity import ct_mac_from_entry, meter_device_info, sensor_available
 
 
 def _power(key: str, translation_key: str) -> SensorEntityDescription:
@@ -128,22 +129,18 @@ class MarstekCtSensor(CoordinatorEntity, SensorEntity):
     def __init__(self, coordinator, description: SensorEntityDescription, entry: ConfigEntry) -> None:
         super().__init__(coordinator)
         self.entity_description = description
-        ct_mac = str(entry.data.get("ct_mac") or "unknown").upper()
-        self._attr_unique_id = f"{ct_mac}_{description.key}"
-        model = "Marstek CT"
-        if isinstance(coordinator.data, dict) and coordinator.data.get("meter_dev_type"):
-            model = str(coordinator.data["meter_dev_type"])
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, ct_mac)},
-            "name": f"Marstek Power Meter {ct_mac[-4:]}",
-            "manufacturer": "Marstek",
-            "model": model,
-        }
+        self._ct_mac = ct_mac_from_entry(entry.data)
+        self._attr_unique_id = f"{self._ct_mac}_{description.key}"
+
+    @property
+    def device_info(self) -> dict:
+        """Keep the device model in sync after a later successful poll."""
+        return meter_device_info(DOMAIN, self._ct_mac, self.coordinator.data)
 
     @property
     def available(self) -> bool:
         """Unavailable when the last poll failed."""
-        return self.coordinator.last_update_success and isinstance(self.coordinator.data, dict)
+        return sensor_available(self.coordinator.last_update_success, self.coordinator.data)
 
     @property
     def native_value(self) -> Any:
