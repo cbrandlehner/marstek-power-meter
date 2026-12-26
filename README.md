@@ -3,7 +3,7 @@
 [![HACS](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-integration-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-brightgreen.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/cbrandlehner/marstek-power-meter)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/cbrandlehner/marstek-power-meter)
 [![GitHub stars](https://img.shields.io/github/stars/cbrandlehner/marstek-power-meter?style=social&label=Star%20on%20GitHub)](https://github.com/cbrandlehner/marstek-power-meter)
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/cbrandlehner?label=Sponsor)](https://github.com/sponsors/cbrandlehner)
 [![Unofficial](https://img.shields.io/badge/vendor_support-none-lightgrey.svg)](#notice)
@@ -14,7 +14,7 @@ Home Assistant integration for the Marstek CT002 (`HME-4` and the newer `TPM2-0`
 |---|---|
 | Domain | `marstek_power_meter` |
 | Name in Home Assistant | Marstek Power Meter |
-| Version | 1.1.0 |
+| Version | 1.2.0 |
 | Polling | UDP port 12345, every 5 seconds, up to 3 attempts per poll |
 | License | [MPL-2.0](LICENSE) |
 
