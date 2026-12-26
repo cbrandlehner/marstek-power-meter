@@ -35,6 +35,9 @@
       "normal_price_ele_in": { "name": "Peak Import Energy" },
       "low_price_ele_out": { "name": "Off-peak Export Energy" },
       "normal_price_ele_out": { "name": "Peak Export Energy" }
+    },
+    "binary_sensor": {
+      "connectivity": { "name": "Connectivity" }
     }
   }
 }

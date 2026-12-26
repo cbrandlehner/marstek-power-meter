@@ -17,7 +17,7 @@ from .api import MarstekCtApi, canonical_mac
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS: list[Platform] = [Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
 UPDATE_INTERVAL = timedelta(seconds=5)
 
 
@@ -64,7 +64,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         update_method=async_update_data,
         update_interval=UPDATE_INTERVAL,
     )
-    await coordinator.async_config_entry_first_refresh()
+    # Keep setup going when the meter is offline so the connectivity entity exists.
+    await coordinator.async_refresh()
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
